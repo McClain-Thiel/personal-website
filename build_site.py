@@ -88,6 +88,7 @@ PUBLICATIONS: list[dict[str, object]] = [
         "pageEnd": "120503",
         "url": "https://proceedings.mlr.press/v306/thiel26a.html",
         "sameAs": [
+            "https://mcclainthiel.com/papers/plasmidrl/",
             "https://arxiv.org/abs/2611.36185",
             "https://openreview.net/forum?id=uiMxVE16m3",
             "https://doi.org/10.64898/2026.03.24.713963",
@@ -110,6 +111,7 @@ PUBLICATIONS: list[dict[str, object]] = [
         "isPartOf": {"@type": "Periodical", "name": "bioRxiv"},
         "url": "https://doi.org/10.64898/2026.05.19.725242",
         "sameAs": [
+            "https://mcclainthiel.com/papers/plasmidlm/",
             "https://github.com/McClain-Thiel/PlasmidLLM",
             "https://huggingface.co/McClain/PlasmidLM-kmer6-GRPO-plannotate",
             "https://huggingface.co/McClain/PlasmidLM-kmer6",
@@ -117,6 +119,228 @@ PUBLICATIONS: list[dict[str, object]] = [
             "https://huggingface.co/spaces/McClain/PlasmidSpace",
         ],
     },
+]
+
+
+@dataclass(frozen=True)
+class PaperPage:
+    slug: str
+    title: str
+    venue: str
+    authors_line: str
+    description: str
+    published: str
+    publication_id: str
+    highwire_meta: list[tuple[str, str]]
+    links: list[tuple[str, str]]
+    overview: str
+    results_headers: list[str]
+    results_rows: list[list[str]]
+    quickstart_code: str
+    bibtex: str
+    companion_slug: str
+    companion_label: str
+    extra_graph: list[dict[str, object]]
+
+    @property
+    def path(self) -> str:
+        return f"/papers/{self.slug}/"
+
+    @property
+    def url(self) -> str:
+        return SITE_URL + self.path
+
+
+PAPER_PAGES: list[PaperPage] = [
+    PaperPage(
+        slug="plasmidrl",
+        title="Effects of Structural Reward Shaping on Biophysical Properties in RL-Trained Plasmid Generators",
+        venue="ICML 2026 · PMLR 306:120490–120503 · arXiv:2611.36185",
+        authors_line="McClain Thiel, Angus G. Cunningham, Chris P. Barnes · University College London",
+        description=(
+            "GRPO with multi-component bioinformatics structural rewards raises strict plasmid QC pass "
+            "rates from 4.3% to 71.6% across 4,000 sequences while inducing unrewarded biophysical realism."
+        ),
+        published="2026",
+        publication_id=PUBLICATIONS[0]["@id"],
+        highwire_meta=[
+            ("citation_title", "Effects of Structural Reward Shaping on Biophysical Properties in RL-Trained Plasmid Generators"),
+            ("citation_author", "Thiel, McClain"),
+            ("citation_author", "Cunningham, Angus G."),
+            ("citation_author", "Barnes, Chris P."),
+            ("citation_publication_date", "2026"),
+            ("citation_conference_title", "Proceedings of the 43rd International Conference on Machine Learning (ICML)"),
+            ("citation_volume", "306"),
+            ("citation_firstpage", "120490"),
+            ("citation_lastpage", "120503"),
+            ("citation_arxiv_id", "2611.36185"),
+            ("citation_doi", "10.64898/2026.03.24.713963"),
+            ("citation_pdf_url", "https://arxiv.org/pdf/2611.36185"),
+            ("citation_public_url", f"{SITE_URL}/papers/plasmidrl/"),
+        ],
+        links=[
+            ("PMLR Proceedings ↗", "https://proceedings.mlr.press/v306/thiel26a.html"),
+            ("arXiv 2611.36185 ↗", "https://arxiv.org/abs/2611.36185"),
+            ("arXiv HTML5 ↗", "https://arxiv.org/html/2611.36185v1"),
+            ("OpenReview ↗", "https://openreview.net/forum?id=uiMxVE16m3"),
+            ("bioRxiv Preprint ↗", "https://doi.org/10.64898/2026.03.24.713963"),
+            ("Code (GitHub) ↗", "https://github.com/UCL-CSSB/PlasmidRL"),
+            ("HF Model ↗", "https://huggingface.co/UCL-CSSB/PlasmidGPT-GRPO"),
+            ("HF Dataset ↗", "https://huggingface.co/datasets/UCL-CSSB/PlasmidRL-ICML"),
+            ("HF Paper Page ↗", "https://huggingface.co/papers/2611.36185"),
+            ("BibTeX ↓", "/citations.bib"),
+        ],
+        overview=(
+            "Standard autoregressive DNA language models generate nucleotide-plausible strings that routinely fail strict "
+            "biological viability criteria (functional origin of replication, intact selectable marker, and absence of >= 50 bp repeats). "
+            "Applying Group Relative Policy Optimization (GRPO) to PlasmidGPT with a multi-component bioinformatics reward "
+            "(BLAST, NCBI AMRFinderPlus, Prodigal, length prior, repeat penalty, and cassette ordering bonus) raises strict QC pass rate "
+            "from 4.3% to 71.6% across 4,000 generated sequences (8 prompts x 500 samples) while matching real plasmid distributions "
+            "on unrewarded biophysical properties such as minimum free energy density and 3-mer spectrum."
+        ),
+        results_headers=["Model", "Checkpoint", "Strict QC Pass Rate (n=4,000)", "Paper Protocol T"],
+        results_rows=[
+            ["PlasmidGPT (Base)", "UCL-CSSB/PlasmidGPT", "4.3%", "T = 1.00 (main) / 1.00 (rej.)"],
+            ["PlasmidGPT-GRPO (RL)", "UCL-CSSB/PlasmidGPT-GRPO", "71.6% (~17x Base)", "T = 1.00 (main) / 0.95 (ablat.) / 1.15 (rej.)"],
+        ],
+        quickstart_code=(
+            "from transformers import AutoModelForCausalLM, AutoTokenizer\n\n"
+            'model = AutoModelForCausalLM.from_pretrained("UCL-CSSB/PlasmidGPT-GRPO")\n'
+            'tokenizer = AutoTokenizer.from_pretrained("UCL-CSSB/PlasmidGPT-GRPO")\n\n'
+            'input_ids = tokenizer("ATG", return_tensors="pt").input_ids\n'
+            "outputs = model.generate(input_ids, max_new_tokens=512, do_sample=True, temperature=1.0)\n"
+            "print(tokenizer.decode(outputs[0], skip_special_tokens=True))"
+        ),
+        bibtex=(
+            "@inproceedings{thiel2026plasmidrl,\n"
+            "  title         = {Effects of Structural Reward Shaping on Biophysical Properties in {RL}-Trained Plasmid Generators},\n"
+            "  author        = {Thiel, McClain and Cunningham, Angus G. and Barnes, Chris P.},\n"
+            "  booktitle     = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},\n"
+            "  series        = {Proceedings of Machine Learning Research},\n"
+            "  volume        = {306},\n"
+            "  pages         = {120490--120503},\n"
+            "  year          = {2026},\n"
+            "  publisher     = {PMLR},\n"
+            "  eprint        = {2611.36185},\n"
+            "  archivePrefix = {arXiv},\n"
+            "  primaryClass  = {cs.LG},\n"
+            "  url           = {https://proceedings.mlr.press/v306/thiel26a.html},\n"
+            "}"
+        ),
+        companion_slug="plasmidlm",
+        companion_label="PlasmidLM: A Promptable DNA Language Model via Verifiable-Reward Post-Training",
+        extra_graph=[
+            {
+                "@type": "SoftwareSourceCode",
+                "@id": f"{SITE_URL}/papers/plasmidrl/#software",
+                "name": "PlasmidRL",
+                "codeRepository": "https://github.com/UCL-CSSB/PlasmidRL",
+                "programmingLanguage": "Python",
+                "license": "https://opensource.org/license/mit",
+                "author": {"@id": AUTHOR["@id"]},
+            },
+            {
+                "@type": "Dataset",
+                "@id": f"{SITE_URL}/papers/plasmidrl/#dataset",
+                "name": "PlasmidRL-ICML Evaluation Summaries & Reward Configurations",
+                "url": "https://huggingface.co/datasets/UCL-CSSB/PlasmidRL-ICML",
+                "license": "https://opensource.org/license/mit",
+                "creator": {"@id": AUTHOR["@id"]},
+            },
+        ],
+    ),
+    PaperPage(
+        slug="plasmidlm",
+        title="PlasmidLM: A Promptable DNA Language Model via Verifiable-Reward Post-Training",
+        venue="bioRxiv (May 2026) · Live PlasmidSpace Interactive Demo",
+        authors_line="McClain Thiel, Chris P. Barnes · University College London",
+        description=(
+            "19.3M-parameter 6-mer DNA Transformer conditioned on 106 biological part tokens and post-trained "
+            "with specificity-aware GRPO on a BLAST-certified cluster-disjoint split (cluster_v3)."
+        ),
+        published="2026-05-19",
+        publication_id=PUBLICATIONS[1]["@id"],
+        highwire_meta=[
+            ("citation_title", "PlasmidLM: A Promptable DNA Language Model via Verifiable-Reward Post-Training"),
+            ("citation_author", "Thiel, McClain"),
+            ("citation_author", "Barnes, Chris P."),
+            ("citation_publication_date", "2026/05/19"),
+            ("citation_doi", "10.64898/2026.05.19.725242"),
+            ("citation_public_url", f"{SITE_URL}/papers/plasmidlm/"),
+        ],
+        links=[
+            ("bioRxiv Preprint ↗", "https://doi.org/10.64898/2026.05.19.725242"),
+            ("Interactive Demo (PlasmidSpace) ↗", "https://huggingface.co/spaces/McClain/PlasmidSpace"),
+            ("Code (GitHub) ↗", "https://github.com/McClain-Thiel/PlasmidLLM"),
+            ("RL Model ↗", "https://huggingface.co/McClain/PlasmidLM-kmer6-GRPO-plannotate"),
+            ("Base Model ↗", "https://huggingface.co/McClain/PlasmidLM-kmer6"),
+            ("HF Dataset ↗", "https://huggingface.co/datasets/McClain/PlasmidLM-Eval"),
+            ("BibTeX ↓", "/citations.bib"),
+        ],
+        overview=(
+            "PlasmidLM is a 19.3M-parameter 6-mer autoregressive DNA Transformer trained on a BLAST-certified sequence-cluster-disjoint "
+            "split of Addgene plasmids (cluster_v3, 11,352 circular clusters with 0 cross-split BLAST hits >= 90% identity and coverage). "
+            "Conditioned on 106 structural, hard-verifiable, and soft metadata tokens (<VEC_*>, <AMR_*>, <ORI_*>, <PROM_*>, <REPORTER_*>, "
+            "<TAG_*>, <ELEM_*>) terminated by <SEQ>, specificity-aware GRPO post-training raises useful-plasmid yield across 468 held-out test "
+            "clusters while improving covered AMRFinderPlus intact-ORF recall and maintaining 81.1% +- 0.9% novelty."
+        ),
+        results_headers=["Model", "Checkpoint", "Single-Shot Useful@0.5", "Best-of-4 Useful", "Viable", "Covered AMR Recall"],
+        results_rows=[
+            ["PlasmidLM-kmer6 (Base)", "McClain/PlasmidLM-kmer6", "47.7%", "78.4%", "74.1%", "58.9%"],
+            ["PlasmidLM-GRPO (3-seed mean)", "McClain/PlasmidLM-kmer6-GRPO-plannotate", "58.0% +- 0.7%", "85.5% +- 0.8%", "83.3% +- 0.2%", "65.0% +- 0.3%"],
+        ],
+        quickstart_code=(
+            "import torch\n"
+            "from transformers import AutoModelForCausalLM, AutoTokenizer\n\n"
+            'repo = "McClain/PlasmidLM-kmer6-GRPO-plannotate"\n'
+            "tok = AutoTokenizer.from_pretrained(repo, trust_remote_code=True)\n"
+            "model = AutoModelForCausalLM.from_pretrained(repo, trust_remote_code=True, torch_dtype=torch.bfloat16).eval()\n\n"
+            'prompt = "<BOS><VEC_BACTERIAL><AMR_KANAMYCIN><ORI_COLE1><PROM_T7><SEQ>"\n'
+            'inputs = tok(prompt, return_tensors="pt")\n'
+            "out = model.generate(**inputs, do_sample=True, temperature=0.3, top_p=0.95, top_k=0, max_new_tokens=4096)\n"
+            'print(tok.decode(out[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True))'
+        ),
+        bibtex=(
+            "@article{thiel2026plasmidlm,\n"
+            "  title   = {{PlasmidLM}: A Promptable {DNA} Language Model via Verifiable-Reward Post-Training},\n"
+            "  author  = {Thiel, McClain and Barnes, Chris P.},\n"
+            "  journal = {bioRxiv},\n"
+            "  year    = {2026},\n"
+            "  doi     = {10.64898/2026.05.19.725242},\n"
+            "  url     = {https://doi.org/10.64898/2026.05.19.725242},\n"
+            "}"
+        ),
+        companion_slug="plasmidrl",
+        companion_label="Effects of Structural Reward Shaping on Biophysical Properties in RL-Trained Plasmid Generators (ICML 2026)",
+        extra_graph=[
+            {
+                "@type": "SoftwareSourceCode",
+                "@id": f"{SITE_URL}/papers/plasmidlm/#software",
+                "name": "PlasmidLLM",
+                "codeRepository": "https://github.com/McClain-Thiel/PlasmidLLM",
+                "programmingLanguage": "Python",
+                "license": "https://opensource.org/license/apache-2-0",
+                "author": {"@id": AUTHOR["@id"]},
+            },
+            {
+                "@type": "Dataset",
+                "@id": f"{SITE_URL}/papers/plasmidlm/#dataset",
+                "name": "PlasmidLM-Eval Benchmark Summaries & Token Vocabulary",
+                "url": "https://huggingface.co/datasets/McClain/PlasmidLM-Eval",
+                "license": "https://creativecommons.org/licenses/by/4.0/",
+                "creator": {"@id": AUTHOR["@id"]},
+            },
+            {
+                "@type": "WebApplication",
+                "@id": f"{SITE_URL}/papers/plasmidlm/#demo",
+                "name": "PlasmidSpace Interactive Plasmid Design Demo",
+                "url": "https://huggingface.co/spaces/McClain/PlasmidSpace",
+                "applicationCategory": "ScientificApplication",
+                "operatingSystem": "Web",
+                "author": {"@id": AUTHOR["@id"]},
+            },
+        ],
+    ),
 ]
 
 
@@ -603,10 +827,21 @@ def json_script(value: object) -> str:
 
 
 def metadata(
-    title: str, description: str, path: str, *, post: Post | None = None
+    title: str,
+    description: str,
+    path: str,
+    *,
+    post: Post | None = None,
+    paper: PaperPage | None = None,
 ) -> str:
     url = SITE_URL + path
-    image = SITE_URL + (post.path + "share.png" if post else "/og-image.png")
+    image = SITE_URL + (
+        post.path + "share.png"
+        if post
+        else paper.path + "share.png"
+        if paper
+        else "/og-image.png"
+    )
     tags = [
         f"<title>{escape(title)} — McClain Thiel</title>",
         f'<meta name="description" content="{escape(description, quote=True)}" />',
@@ -617,8 +852,16 @@ def metadata(
         f'<link rel="alternate" type="application/rss+xml" title="McClain Thiel — Writing" href="{SITE_URL}/feed.xml" />',
         f'<link rel="alternate" type="text/plain" title="LLMs.txt" href="{SITE_URL}/llms.txt" />',
     ]
+    if path == "/":
+        for identity_url in AUTHOR["sameAs"]:
+            tags.append(f'<link rel="me" href="{escape(identity_url, quote=True)}" />')
+    if paper:
+        for meta_name, meta_value in paper.highwire_meta:
+            tags.append(
+                f'<meta name="{escape(meta_name, quote=True)}" content="{escape(meta_value, quote=True)}" />'
+            )
     properties = {
-        "og:type": "article" if post else "website",
+        "og:type": "article" if (post or paper) else "website",
         "og:site_name": "McClain Thiel",
         "og:locale": "en_GB",
         "og:title": title,
@@ -713,9 +956,42 @@ def metadata(
         }
         if path == "/":
             page["mainEntity"] = {"@id": AUTHOR["@id"]}
+        elif paper:
+            page["mainEntity"] = {"@id": paper.publication_id}
     graph = [AUTHOR, website, page]
     if path == "/":
         graph.extend(PUBLICATIONS)
+    if paper:
+        article_node = next(
+            pub for pub in PUBLICATIONS if pub["@id"] == paper.publication_id
+        )
+        graph.append(article_node)
+        graph.extend(paper.extra_graph)
+        graph.append(
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Home",
+                        "item": SITE_URL + "/",
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Publications",
+                        "item": SITE_URL + "/#publications",
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 3,
+                        "name": paper.title,
+                        "item": url,
+                    },
+                ],
+            }
+        )
     if post:
         graph.append(
             {
@@ -925,6 +1201,84 @@ def favicon(image_format: str) -> bytes:
     return buffer.getvalue()
 
 
+def render_paper_page(paper: PaperPage, year: int) -> str:
+    action_links = "".join(
+        f'<a class="publication-link" href="{escape(href, quote=True)}"'
+        + (' target="_blank" rel="noreferrer"' if href.startswith("https://") else "")
+        + f">{escape(label)}</a>"
+        for label, href in paper.links
+    )
+    table_headers = "".join(
+        f'<th scope="col">{escape(col)}</th>' for col in paper.results_headers
+    )
+    table_rows = "".join(
+        "<tr>" + "".join(f"<td>{escape(cell)}</td>" for cell in row) + "</tr>"
+        for row in paper.results_rows
+    )
+    page_metadata = metadata(paper.title, paper.description, paper.path, paper=paper)
+    return (
+        "<!doctype html>\n"
+        '<html lang="en">\n'
+        "<head>\n"
+        '  <meta charset="utf-8" />\n'
+        '  <meta name="viewport" content="width=device-width, initial-scale=1" />\n'
+        f"  {page_metadata}\n"
+        '  <link rel="preconnect" href="https://fonts.googleapis.com" />\n'
+        '  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />\n'
+        '  <link href="https://fonts.googleapis.com/css2?family=Fira+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet" />\n'
+        '  <link rel="stylesheet" href="/styles.css?v=8" />\n'
+        '  <script src="/site.js" defer></script>\n'
+        "</head>\n"
+        '<body class="writing-page">\n'
+        '  <a class="skip-link" href="#main">Skip to content</a>\n'
+        '  <div class="shell">\n'
+        '    <header class="site-header">\n'
+        '      <a class="wordmark" href="/" aria-label="McClain Thiel, home">M·T</a>\n'
+        '      <nav class="nav" aria-label="Main navigation">\n'
+        '        <a href="/">Home</a>\n'
+        '        <a href="/blog/">Blog</a>\n'
+        '        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">●</button>\n'
+        "      </nav>\n"
+        "    </header>\n"
+        "  </div>\n"
+        '  <main class="post-page" id="main">\n'
+        "    <article>\n"
+        '      <header class="post-header">\n'
+        '        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/#publications">Publications</a></nav>\n'
+        f'        <p class="post-topics">{escape(paper.venue)}</p>\n'
+        f"        <h1>{escape(paper.title)}</h1>\n"
+        f'        <p class="post-description">{escape(paper.description)}</p>\n'
+        f'        <p class="post-meta">{escape(paper.authors_line)}</p>\n'
+        f'        <div class="publication-links">{action_links}</div>\n'
+        "      </header>\n"
+        '      <div class="post-content">\n'
+        '        <h2 id="overview">Overview</h2>\n'
+        f"        <p>{escape(paper.overview)}</p>\n"
+        '        <h2 id="headline-results">Headline Results</h2>\n'
+        f"        <table><thead><tr>{table_headers}</tr></thead><tbody>{table_rows}</tbody></table>\n"
+        '        <h2 id="quick-start">Quick Start</h2>\n'
+        f"        <pre><code>{escape(paper.quickstart_code)}</code></pre>\n"
+        '        <h2 id="citation">Citation</h2>\n'
+        f"        <pre><code>{escape(paper.bibtex)}</code></pre>\n"
+        f'        <p><a href="/citations.bib">Download BibTeX</a> · <a href="/citations.json">Download CSL-JSON</a> · Companion paper: <a href="/papers/{paper.companion_slug}/">{escape(paper.companion_label)}</a></p>\n'
+        "      </div>\n"
+        '      <aside class="author-note" aria-label="About the author">\n'
+        "        <h2>About the author</h2>\n"
+        '        <p><a href="/" rel="author">McClain Thiel</a> is an AI researcher and PhD student in the <a href="https://ucl-cssb.github.io/">Barnes Lab at UCL</a>, working on DNA language models, reinforcement learning, and synthetic plasmid design.</p>\n'
+        '        <a href="/#publications">All publications</a> · <a href="https://orcid.org/0000-0002-5633-6115">ORCID</a> · <a href="https://scholar.google.com/citations?hl=en&amp;user=wgbzrtIAAAAJ">Google Scholar</a>\n'
+        "      </aside>\n"
+        "    </article>\n"
+        '    <footer class="post-footer">\n'
+        '      <a class="more-link" href="/#publications">← All publications</a>\n'
+        '      <a class="more-link" href="/llms.txt">LLMs.txt</a>\n'
+        f'      <p class="post-meta">© <span data-year>{year}</span> McClain Thiel</p>\n'
+        "    </footer>\n"
+        "  </main>\n"
+        "</body>\n"
+        "</html>"
+    )
+
+
 def citations_bib() -> str:
     return (
         "@inproceedings{thiel2026plasmidrl,\n"
@@ -982,6 +1336,7 @@ def llms_txt(posts: list[Post]) -> str:
         "- [GitHub](https://github.com/McClain-Thiel)",
         "- [Hugging Face](https://huggingface.co/McClain)",
         f"- [Canonical BibTeX]({SITE_URL}/citations.bib)",
+        f"- [Canonical CSL-JSON]({SITE_URL}/citations.json)",
         f"- [Full Markdown Context Index]({SITE_URL}/llms-full.txt)",
         "",
         "## Primary Research Papers, Code, Models & Benchmarks",
@@ -991,7 +1346,8 @@ def llms_txt(posts: list[Post]) -> str:
             "(https://proceedings.mlr.press/v306/thiel26a.html): ICML 2026, PMLR 306:120490-120503. Authors: McClain Thiel, "
             "Angus G. Cunningham, Chris P. Barnes. Raises strict plasmid QC pass rate from 4.3% (PlasmidGPT base) "
             "to 71.6% across 4,000 sequences (8 prompts x 500 samples) using GRPO while recovering unrewarded biophysical "
-            "realism. Also on [arXiv:2611.36185](https://arxiv.org/abs/2611.36185), [OpenReview](https://openreview.net/forum?id=uiMxVE16m3), "
+            f"realism. [Project Page]({SITE_URL}/papers/plasmidrl/), [arXiv:2611.36185](https://arxiv.org/abs/2611.36185), "
+            "[OpenReview](https://openreview.net/forum?id=uiMxVE16m3), "
             "[bioRxiv](https://doi.org/10.64898/2026.03.24.713963), [ICML Virtual](https://icml.cc/virtual/2026/poster/60994), "
             "[GitHub](https://github.com/UCL-CSSB/PlasmidRL), [Hugging Face Model](https://huggingface.co/UCL-CSSB/PlasmidGPT-GRPO), "
             "and [Hugging Face Dataset](https://huggingface.co/datasets/UCL-CSSB/PlasmidRL-ICML)."
@@ -1003,6 +1359,7 @@ def llms_txt(posts: list[Post]) -> str:
             "with specificity-aware GRPO on a BLAST-certified cluster-disjoint split (`cluster_v3`, n = 468 test clusters). "
             "Raises single-shot useful-plasmid yield from 47.7% to 58.0% +- 0.7% (85.5% +- 0.8% Best-of-4), covered "
             "AMRFinderPlus recall from 58.9% to 65.0% +- 0.3%, and sequence novelty to 81.1% +- 0.9%. Resources: "
+            f"[Project Page]({SITE_URL}/papers/plasmidlm/), "
             "[GitHub](https://github.com/McClain-Thiel/PlasmidLLM), "
             "[RL Model](https://huggingface.co/McClain/PlasmidLM-kmer6-GRPO-plannotate), "
             "[Base Model](https://huggingface.co/McClain/PlasmidLM-kmer6), "
@@ -1064,11 +1421,50 @@ def robots_txt() -> str:
     return "\n\n".join(blocks) + f"\n\nSitemap: {SITE_URL}/sitemap.xml\n"
 
 
+def citations_json() -> str:
+    csl_items = [
+        {
+            "id": "thiel2026plasmidrl",
+            "type": "paper-conference",
+            "title": "Effects of Structural Reward Shaping on Biophysical Properties in RL-Trained Plasmid Generators",
+            "author": [
+                {"family": "Thiel", "given": "McClain"},
+                {"family": "Cunningham", "given": "Angus G."},
+                {"family": "Barnes", "given": "Chris P."},
+            ],
+            "container-title": "Proceedings of the 43rd International Conference on Machine Learning (ICML)",
+            "collection-title": "Proceedings of Machine Learning Research",
+            "volume": "306",
+            "page": "120490-120503",
+            "publisher": "PMLR",
+            "issued": {"date-parts": [[2026]]},
+            "URL": "https://proceedings.mlr.press/v306/thiel26a.html",
+            "note": "arXiv:2611.36185 [cs.LG]",
+        },
+        {
+            "id": "thiel2026plasmidlm",
+            "type": "article",
+            "title": "PlasmidLM: A Promptable DNA Language Model via Verifiable-Reward Post-Training",
+            "author": [
+                {"family": "Thiel", "given": "McClain"},
+                {"family": "Barnes", "given": "Chris P."},
+            ],
+            "container-title": "bioRxiv",
+            "issued": {"date-parts": [[2026, 5, 19]]},
+            "DOI": "10.64898/2026.05.19.725242",
+            "URL": "https://doi.org/10.64898/2026.05.19.725242",
+        },
+    ]
+    return json.dumps(csl_items, indent=2, ensure_ascii=False) + "\n"
+
+
 def sitemap(posts: list[Post]) -> bytes:
     root = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
-    for path, modified in [("/", None), ("/blog/", None)] + [
-        (post.path, post.modified) for post in posts
-    ]:
+    for path, modified in (
+        [("/", None), ("/blog/", None)]
+        + [(paper.path, None) for paper in PAPER_PAGES]
+        + [(post.path, post.modified) for post in posts]
+    ):
         node = ET.SubElement(root, "url")
         ET.SubElement(node, "loc").text = SITE_URL + path
         if modified:
@@ -1109,12 +1505,15 @@ def build(source: Path, output: Path, today: date) -> int:
         Template((source / "index.html").read_text()).substitute(
             metadata=metadata(
                 "Machine Learning Researcher & Scientist",
-                "McClain Thiel is a machine learning researcher and scientist interested in biology, research and medicine, a PhD student in the Barnes Lab, and a consultant at Databricks.",
+                "McClain Thiel is a machine learning researcher and PhD student in the Barnes Lab at University College London (UCL), working on DNA language models, reinforcement learning (GRPO), and synthetic plasmid design (ICML 2026).",
                 "/",
             ),
             year=today.year,
         ),
     )
+    for paper in PAPER_PAGES:
+        add(f"papers/{paper.slug}/index.html", render_paper_page(paper, today.year))
+        add(f"papers/{paper.slug}/share.png", share_image(paper.title, article=False))
     listing = (
         '<ul class="post-list">' + "".join(post_card(post) for post in posts) + "</ul>"
         if posts
@@ -1167,6 +1566,7 @@ def build(source: Path, output: Path, today: date) -> int:
     add("feed.xml", rss_feed(posts))
     add("sitemap.xml", sitemap(posts))
     add("citations.bib", citations_bib())
+    add("citations.json", citations_json())
     add("llms.txt", llms_txt(posts))
     add("llms-full.txt", llms_full_txt(posts))
     add("robots.txt", robots_txt())

@@ -176,7 +176,13 @@ class BuildTests(unittest.TestCase):
         urls = [node.text for node in sitemap.findall(".//{*}loc")]
         self.assertEqual(
             urls,
-            [SITE_URL + "/", SITE_URL + "/blog/", SITE_URL + "/blog/test-article/"],
+            [
+                SITE_URL + "/",
+                SITE_URL + "/blog/",
+                SITE_URL + "/papers/plasmidrl/",
+                SITE_URL + "/papers/plasmidlm/",
+                SITE_URL + "/blog/test-article/",
+            ],
         )
         self.assertEqual(sitemap.findtext(".//{*}lastmod"), "2026-09-12")
         self.assertIn(
@@ -523,13 +529,25 @@ class BuildTests(unittest.TestCase):
 
     def test_programmatic_seo_outputs_and_structured_data(self) -> None:
         self.build()
-        for name in ("llms.txt", "llms-full.txt", "citations.bib", "robots.txt"):
+        for name in (
+            "llms.txt",
+            "llms-full.txt",
+            "citations.bib",
+            "citations.json",
+            "robots.txt",
+            "papers/plasmidrl/index.html",
+            "papers/plasmidlm/index.html",
+        ):
             self.assertTrue((self.output / name).is_file(), name)
 
         llms = (self.output / "llms.txt").read_text(encoding="utf-8")
         llms_full = (self.output / "llms-full.txt").read_text(encoding="utf-8")
         bib = (self.output / "citations.bib").read_text(encoding="utf-8")
+        csl = json.loads((self.output / "citations.json").read_text(encoding="utf-8"))
         robots = (self.output / "robots.txt").read_text(encoding="utf-8")
+
+        self.assertEqual(len(csl), 2)
+        self.assertEqual({item["id"] for item in csl}, {"thiel2026plasmidrl", "thiel2026plasmidlm"})
 
         for token in (
             "0000-0002-5633-6115",
@@ -538,6 +556,9 @@ class BuildTests(unittest.TestCase):
             "proceedings.mlr.press/v306/thiel26a.html",
             "uiMxVE16m3",
             "10.64898/2026.05.19.725242",
+            f"{SITE_URL}/papers/plasmidrl/",
+            f"{SITE_URL}/papers/plasmidlm/",
+            f"{SITE_URL}/citations.json",
             f"{SITE_URL}/blog/test-article/",
         ):
             self.assertIn(token, llms)
@@ -551,10 +572,36 @@ class BuildTests(unittest.TestCase):
         self.assertIn("thiel2026plasmidlm", bib)
         self.assertIn("thiel2026plasmidrl", llms_full)
 
-        home = Page((self.output / "index.html").read_text(encoding="utf-8"))
+        home_html = (self.output / "index.html").read_text(encoding="utf-8")
+        self.assertIn('rel="me"', home_html)
+        home = Page(home_html)
         graph_types = {node["@type"] for node in home.structured_data[0]["@graph"]}
         self.assertIn("ProfilePage", graph_types)
         self.assertIn("ScholarlyArticle", graph_types)
+
+        for slug, expected_types, expected_meta in [
+            (
+                "plasmidrl",
+                {"ScholarlyArticle", "SoftwareSourceCode", "Dataset", "BreadcrumbList"},
+                ("citation_title", "citation_arxiv_id", "citation_doi"),
+            ),
+            (
+                "plasmidlm",
+                {"ScholarlyArticle", "SoftwareSourceCode", "Dataset", "WebApplication", "BreadcrumbList"},
+                ("citation_title", "citation_doi"),
+            ),
+        ]:
+            html_path = self.output / f"papers/{slug}/index.html"
+            page = Page(html_path.read_text(encoding="utf-8"))
+            self.assertEqual(page.h1s, 1)
+            self.assertEqual(page.canonical, f"{SITE_URL}/papers/{slug}/")
+            for key in expected_meta:
+                self.assertIn(key, page.meta, f"{slug}: missing {key}")
+            p_types = {node["@type"] for node in page.structured_data[0]["@graph"]}
+            self.assertTrue(expected_types.issubset(p_types), f"{slug}: {p_types}")
+            with Image.open(self.output / f"papers/{slug}/share.png") as image:
+                self.assertEqual(image.size, (1200, 630))
+                self.assertEqual(image.format, "PNG")
 
         for crawler in (
             "GPTBot",
