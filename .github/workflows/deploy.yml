@@ -49,3 +49,9 @@ jobs:
       - name: Deploy site
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Notify IndexNow (Bing / AI Search)
+        continue-on-error: true
+        run: |
+          curl -fsS -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d '{"host":"mcclainthiel.com","key":"7b4e9c2a1f6d8035a9c4e2b7d1f0683a","keyLocation":"https://mcclainthiel.com/7b4e9c2a1f6d8035a9c4e2b7d1f0683a.txt","urlList":["https://mcclainthiel.com/","https://mcclainthiel.com/papers/plasmidrl/","https://mcclainthiel.com/papers/plasmidlm/","https://mcclainthiel.com/blog/","https://mcclainthiel.com/llms.txt","https://mcclainthiel.com/citations.bib","https://mcclainthiel.com/citations.json"]}'

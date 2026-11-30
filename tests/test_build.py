@@ -535,10 +535,16 @@ class BuildTests(unittest.TestCase):
             "citations.bib",
             "citations.json",
             "robots.txt",
+            "7b4e9c2a1f6d8035a9c4e2b7d1f0683a.txt",
             "papers/plasmidrl/index.html",
             "papers/plasmidlm/index.html",
         ):
             self.assertTrue((self.output / name).is_file(), name)
+
+        self.assertEqual(
+            (self.output / "7b4e9c2a1f6d8035a9c4e2b7d1f0683a.txt").read_text(encoding="utf-8"),
+            "7b4e9c2a1f6d8035a9c4e2b7d1f0683a",
+        )
 
         llms = (self.output / "llms.txt").read_text(encoding="utf-8")
         llms_full = (self.output / "llms-full.txt").read_text(encoding="utf-8")

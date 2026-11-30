@@ -30,6 +30,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent
 SITE_URL = "https://mcclainthiel.com"
+INDEXNOW_KEY = "7b4e9c2a1f6d8035a9c4e2b7d1f0683a"
 BLOG_DESCRIPTION = (
     "Research explainers and practical notes on machine learning, DNA language models, "
     "reinforcement learning, and AI for science by McClain Thiel."
@@ -1570,6 +1571,7 @@ def build(source: Path, output: Path, today: date) -> int:
     add("llms.txt", llms_txt(posts))
     add("llms-full.txt", llms_full_txt(posts))
     add("robots.txt", robots_txt())
+    add(f"{INDEXNOW_KEY}.txt", INDEXNOW_KEY)
     add(".nojekyll", "")
     add(
         "404.html",
