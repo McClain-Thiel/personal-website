@@ -534,6 +534,8 @@ class BuildTests(unittest.TestCase):
         for token in (
             "0000-0002-5633-6115",
             "Anton Thiel",
+            "2611.36185",
+            "proceedings.mlr.press/v306/thiel26a.html",
             "uiMxVE16m3",
             "10.64898/2026.05.19.725242",
             f"{SITE_URL}/blog/test-article/",

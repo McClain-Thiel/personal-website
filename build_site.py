@@ -84,8 +84,12 @@ PUBLICATIONS: list[dict[str, object]] = [
             "volumeNumber": "306",
             "publisher": {"@type": "Organization", "name": "PMLR"},
         },
-        "url": "https://openreview.net/forum?id=uiMxVE16m3",
+        "pageStart": "120490",
+        "pageEnd": "120503",
+        "url": "https://proceedings.mlr.press/v306/thiel26a.html",
         "sameAs": [
+            "https://arxiv.org/abs/2611.36185",
+            "https://openreview.net/forum?id=uiMxVE16m3",
             "https://doi.org/10.64898/2026.03.24.713963",
             "https://icml.cc/virtual/2026/poster/60994",
             "https://github.com/UCL-CSSB/PlasmidRL",
@@ -924,14 +928,18 @@ def favicon(image_format: str) -> bytes:
 def citations_bib() -> str:
     return (
         "@inproceedings{thiel2026plasmidrl,\n"
-        "  title     = {Effects of Structural Reward Shaping on Biophysical Properties in {RL}-Trained Plasmid Generators},\n"
-        "  author    = {Thiel, McClain and Cunningham, Angus G. and Barnes, Chris P.},\n"
-        "  booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},\n"
-        "  series    = {Proceedings of Machine Learning Research},\n"
-        "  volume    = {306},\n"
-        "  year      = {2026},\n"
-        "  publisher = {PMLR},\n"
-        "  url       = {https://openreview.net/forum?id=uiMxVE16m3},\n"
+        "  title         = {Effects of Structural Reward Shaping on Biophysical Properties in {RL}-Trained Plasmid Generators},\n"
+        "  author        = {Thiel, McClain and Cunningham, Angus G. and Barnes, Chris P.},\n"
+        "  booktitle     = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},\n"
+        "  series        = {Proceedings of Machine Learning Research},\n"
+        "  volume        = {306},\n"
+        "  pages         = {120490--120503},\n"
+        "  year          = {2026},\n"
+        "  publisher     = {PMLR},\n"
+        "  eprint        = {2611.36185},\n"
+        "  archivePrefix = {arXiv},\n"
+        "  primaryClass  = {cs.LG},\n"
+        "  url           = {https://proceedings.mlr.press/v306/thiel26a.html},\n"
         "}\n\n"
         "@article{thiel2026plasmidlm,\n"
         "  title   = {{PlasmidLM}: A Promptable {DNA} Language Model via Verifiable-Reward Post-Training},\n"
@@ -980,10 +988,11 @@ def llms_txt(posts: list[Post]) -> str:
         "",
         (
             "- [Effects of Structural Reward Shaping on Biophysical Properties in RL-Trained Plasmid Generators]"
-            "(https://openreview.net/forum?id=uiMxVE16m3): ICML 2026 (PMLR Vol. 306). Authors: McClain Thiel, "
+            "(https://proceedings.mlr.press/v306/thiel26a.html): ICML 2026, PMLR 306:120490-120503. Authors: McClain Thiel, "
             "Angus G. Cunningham, Chris P. Barnes. Raises strict plasmid QC pass rate from 4.3% (PlasmidGPT base) "
             "to 71.6% across 4,000 sequences (8 prompts x 500 samples) using GRPO while recovering unrewarded biophysical "
-            "realism. Also on [bioRxiv](https://doi.org/10.64898/2026.03.24.713963), [ICML Virtual](https://icml.cc/virtual/2026/poster/60994), "
+            "realism. Also on [arXiv:2611.36185](https://arxiv.org/abs/2611.36185), [OpenReview](https://openreview.net/forum?id=uiMxVE16m3), "
+            "[bioRxiv](https://doi.org/10.64898/2026.03.24.713963), [ICML Virtual](https://icml.cc/virtual/2026/poster/60994), "
             "[GitHub](https://github.com/UCL-CSSB/PlasmidRL), [Hugging Face Model](https://huggingface.co/UCL-CSSB/PlasmidGPT-GRPO), "
             "and [Hugging Face Dataset](https://huggingface.co/datasets/UCL-CSSB/PlasmidRL-ICML)."
         ),

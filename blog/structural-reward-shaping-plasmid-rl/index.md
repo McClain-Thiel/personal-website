@@ -5,7 +5,11 @@ date: 2026-11-24
 draft: true
 tags: ["DNA language models", "Reinforcement learning", "GRPO", "Synthetic biology", "ICML 2026"]
 references:
-  - title: "Effects of Structural Reward Shaping on Biophysical Properties in RL-Trained Plasmid Generators (ICML 2026, PMLR Vol. 306)"
+  - title: "Effects of Structural Reward Shaping on Biophysical Properties in RL-Trained Plasmid Generators (ICML 2026, PMLR 306:120490–120503)"
+    url: https://proceedings.mlr.press/v306/thiel26a.html
+  - title: "arXiv:2611.36185 (cs.LG)"
+    url: https://arxiv.org/abs/2611.36185
+  - title: "OpenReview Forum (uiMxVE16m3)"
     url: https://openreview.net/forum?id=uiMxVE16m3
   - title: "PlasmidRL bioRxiv Preprint (DOI: 10.64898/2026.03.24.713963)"
     url: https://doi.org/10.64898/2026.03.24.713963
@@ -72,13 +76,17 @@ print(tokenizer.decode(outputs[0], skip_special_tokens=True))
 
 ```bibtex
 @inproceedings{thiel2026plasmidrl,
-  title     = {Effects of Structural Reward Shaping on Biophysical Properties in {RL}-Trained Plasmid Generators},
-  author    = {Thiel, McClain and Cunningham, Angus G. and Barnes, Chris P.},
-  booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},
-  series    = {Proceedings of Machine Learning Research},
-  volume    = {306},
-  year      = {2026},
-  publisher = {PMLR},
-  url       = {https://openreview.net/forum?id=uiMxVE16m3},
+  title         = {Effects of Structural Reward Shaping on Biophysical Properties in {RL}-Trained Plasmid Generators},
+  author        = {Thiel, McClain and Cunningham, Angus G. and Barnes, Chris P.},
+  booktitle     = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},
+  series        = {Proceedings of Machine Learning Research},
+  volume        = {306},
+  pages         = {120490--120503},
+  year          = {2026},
+  publisher     = {PMLR},
+  eprint        = {2611.36185},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://proceedings.mlr.press/v306/thiel26a.html},
 }
 ```
