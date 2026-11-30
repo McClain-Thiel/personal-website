@@ -580,6 +580,7 @@ class BuildTests(unittest.TestCase):
 
         home_html = (self.output / "index.html").read_text(encoding="utf-8")
         self.assertIn('rel="me"', home_html)
+        self.assertIn("ns0nsvcLUUyQAhGGuLdMMF7nuUKjlHvaICMfW7_xZu8", home_html)
         home = Page(home_html)
         graph_types = {node["@type"] for node in home.structured_data[0]["@graph"]}
         self.assertIn("ProfilePage", graph_types)

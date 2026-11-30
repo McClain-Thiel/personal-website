@@ -31,6 +31,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent
 SITE_URL = "https://mcclainthiel.com"
 INDEXNOW_KEY = "7b4e9c2a1f6d8035a9c4e2b7d1f0683a"
+GOOGLE_SITE_VERIFICATION = "ns0nsvcLUUyQAhGGuLdMMF7nuUKjlHvaICMfW7_xZu8"
 BLOG_DESCRIPTION = (
     "Research explainers and practical notes on machine learning, DNA language models, "
     "reinforcement learning, and AI for science by McClain Thiel."
@@ -854,6 +855,9 @@ def metadata(
         f'<link rel="alternate" type="text/plain" title="LLMs.txt" href="{SITE_URL}/llms.txt" />',
     ]
     if path == "/":
+        tags.append(
+            f'<meta name="google-site-verification" content="{GOOGLE_SITE_VERIFICATION}" />'
+        )
         for identity_url in AUTHOR["sameAs"]:
             tags.append(f'<link rel="me" href="{escape(identity_url, quote=True)}" />')
     if paper:
