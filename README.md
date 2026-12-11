@@ -41,7 +41,7 @@ Pull requests run the tests and build. Pushes to `main` and manual workflow runs
 
 The repository's **Settings → Pages → Build and deployment → Source** is configured as **GitHub Actions**, with the custom domain `mcclainthiel.com` and HTTPS preserved. Keep that setting: publishing the source branch directly will not render these templates. The workflow replaces the previous, unused `gh-pages` publishing job. Local changes must still be committed and pushed before the new site is deployed.
 
-After deployment, verify the domain in Google Search Console and Bing Webmaster Tools, then submit `https://mcclainthiel.com/sitemap.xml`. Those account-level steps are separate from this build. No analytics or third-party tracking is installed.
+Submit `https://mcclainthiel.com/sitemap.xml` in Google Search Console and Bing Webmaster Tools. Cloudflare Web Analytics measures aggregate visits, page views, and referrals on the home, blog, and paper pages. The analytics property is configured for `mcclainthiel.com` and the site is hosted on GitHub Pages.
 
 ## Search and AI discovery
 
