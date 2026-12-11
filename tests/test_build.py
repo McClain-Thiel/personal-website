@@ -590,7 +590,7 @@ class BuildTests(unittest.TestCase):
             (
                 "plasmidrl",
                 {"ScholarlyArticle", "SoftwareSourceCode", "Dataset", "BreadcrumbList"},
-                ("citation_title", "citation_arxiv_id", "citation_doi"),
+                ("citation_title", "citation_arxiv_id", "citation_conference_title"),
             ),
             (
                 "plasmidlm",
@@ -604,8 +604,15 @@ class BuildTests(unittest.TestCase):
             self.assertEqual(page.canonical, f"{SITE_URL}/papers/{slug}/")
             for key in expected_meta:
                 self.assertIn(key, page.meta, f"{slug}: missing {key}")
-            p_types = {node["@type"] for node in page.structured_data[0]["@graph"]}
+            graph = page.structured_data[0]["@graph"]
+            p_types = {node["@type"] for node in graph}
             self.assertTrue(expected_types.issubset(p_types), f"{slug}: {p_types}")
+            dataset = next(node for node in graph if node["@type"] == "Dataset")
+            self.assertTrue(dataset["description"].strip(), slug)
+            if slug == "plasmidrl":
+                self.assertNotIn("citation_doi", page.meta)
+                paper = next(node for node in graph if node["@type"] == "ScholarlyArticle")
+                self.assertEqual(paper["isBasedOn"], "https://doi.org/10.64898/2026.03.24.713963")
             with Image.open(self.output / f"papers/{slug}/share.png") as image:
                 self.assertEqual(image.size, (1200, 630))
                 self.assertEqual(image.format, "PNG")
