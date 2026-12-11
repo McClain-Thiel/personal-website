@@ -527,6 +527,23 @@ class BuildTests(unittest.TestCase):
             self.build()
         self.assertFalse(self.output.exists())
 
+    def test_web_analytics_is_added_to_public_pages(self) -> None:
+        self.build()
+        for name in (
+            "index.html",
+            "blog/index.html",
+            "blog/test-article/index.html",
+            "papers/plasmidrl/index.html",
+            "papers/plasmidlm/index.html",
+        ):
+            page = BeautifulSoup((self.output / name).read_text(), "html.parser")
+            beacons = page.select("body > script[data-cf-beacon]")
+            self.assertEqual(len(beacons), 1, name)
+            self.assertEqual(beacons[0]["src"], "https://static.cloudflareinsights.com/beacon.min.js")
+            self.assertTrue(json.loads(beacons[0]["data-cf-beacon"])["token"], name)
+        for name in ("404.html", "blog.html", "post.html"):
+            self.assertNotIn("data-cf-beacon", (self.output / name).read_text(), name)
+
     def test_programmatic_seo_outputs_and_structured_data(self) -> None:
         self.build()
         for name in (

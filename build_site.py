@@ -32,6 +32,10 @@ ROOT = Path(__file__).resolve().parent
 SITE_URL = "https://mcclainthiel.com"
 INDEXNOW_KEY = "7b4e9c2a1f6d8035a9c4e2b7d1f0683a"
 GOOGLE_SITE_VERIFICATION = "ns0nsvcLUUyQAhGGuLdMMF7nuUKjlHvaICMfW7_xZu8"
+CLOUDFLARE_WEB_ANALYTICS = (
+    '<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" '
+    "data-cf-beacon='{\"token\": \"78d05e6fdd4c45a68d924d5a8ff3038e\"}'></script>"
+)
 BLOG_DESCRIPTION = (
     "Research notes on genomic language models, generative genomic design, "
     "reinforcement learning, and evaluation by McClain Thiel."
@@ -1509,7 +1513,13 @@ def build(source: Path, output: Path, today: date) -> int:
     def add(path: str, content: str | bytes) -> None:
         files[path] = content.encode("utf-8") if isinstance(content, str) else content
 
-    add(
+    def add_page(path: str, content: str) -> None:
+        body, closing_tag, tail = content.rpartition("</body>")
+        if not closing_tag:
+            raise ValueError(f"Missing closing body tag in generated page: {path}")
+        add(path, f"{body}  {CLOUDFLARE_WEB_ANALYTICS}\n{closing_tag}{tail}")
+
+    add_page(
         "index.html",
         Template((source / "index.html").read_text()).substitute(
             metadata=metadata(
@@ -1522,7 +1532,7 @@ def build(source: Path, output: Path, today: date) -> int:
         ),
     )
     for paper in PAPER_PAGES:
-        add(f"papers/{paper.slug}/index.html", render_paper_page(paper, today.year))
+        add_page(f"papers/{paper.slug}/index.html", render_paper_page(paper, today.year))
         add(f"papers/{paper.slug}/share.png", share_image(paper.title, article=False))
     listing = (
         '<ul class="post-list">' + "".join(post_card(post) for post in posts) + "</ul>"
@@ -1533,7 +1543,7 @@ def build(source: Path, output: Path, today: date) -> int:
             'For now, explore the <a href="/#publications">papers</a> or <a href="/#talks">talks and essays</a>.</p></div>'
         )
     )
-    add(
+    add_page(
         "blog/index.html",
         Template((source / "blog.html").read_text()).substitute(
             metadata=metadata("Writing on AI & Biology", BLOG_DESCRIPTION, "/blog/"),
@@ -1542,7 +1552,7 @@ def build(source: Path, output: Path, today: date) -> int:
         ),
     )
     for post in posts:
-        add(
+        add_page(
             f"blog/{post.slug}/index.html", render_post(source, post, posts, today.year)
         )
         add(f"blog/{post.slug}/share.png", share_image(post.title, article=True))
