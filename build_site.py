@@ -33,8 +33,8 @@ SITE_URL = "https://mcclainthiel.com"
 INDEXNOW_KEY = "7b4e9c2a1f6d8035a9c4e2b7d1f0683a"
 GOOGLE_SITE_VERIFICATION = "ns0nsvcLUUyQAhGGuLdMMF7nuUKjlHvaICMfW7_xZu8"
 BLOG_DESCRIPTION = (
-    "Research explainers and practical notes on machine learning, DNA language models, "
-    "reinforcement learning, and AI for science by McClain Thiel."
+    "Research notes on genomic language models, generative genomic design, "
+    "reinforcement learning, and evaluation by McClain Thiel."
 )
 AUTHOR = {
     "@type": "Person",
@@ -49,7 +49,10 @@ AUTHOR = {
         "url": "https://www.ucl.ac.uk/",
     },
     "knowsAbout": [
+        "Genomic Language Models",
         "DNA Language Models",
+        "Generative Genomic Design",
+        "Model Evaluation",
         "Reinforcement Learning",
         "Group Relative Policy Optimization (GRPO)",
         "Synthetic Biology",
@@ -89,11 +92,11 @@ PUBLICATIONS: list[dict[str, object]] = [
         "pageStart": "120490",
         "pageEnd": "120503",
         "url": "https://proceedings.mlr.press/v306/thiel26a.html",
+        "isBasedOn": "https://doi.org/10.64898/2026.03.24.713963",
         "sameAs": [
             "https://mcclainthiel.com/papers/plasmidrl/",
             "https://arxiv.org/abs/2611.36185",
             "https://openreview.net/forum?id=uiMxVE16m3",
-            "https://doi.org/10.64898/2026.03.24.713963",
             "https://icml.cc/virtual/2026/poster/60994",
             "https://github.com/UCL-CSSB/PlasmidRL",
             "https://huggingface.co/UCL-CSSB/PlasmidGPT-GRPO",
@@ -176,7 +179,6 @@ PAPER_PAGES: list[PaperPage] = [
             ("citation_firstpage", "120490"),
             ("citation_lastpage", "120503"),
             ("citation_arxiv_id", "2611.36185"),
-            ("citation_doi", "10.64898/2026.03.24.713963"),
             ("citation_pdf_url", "https://arxiv.org/pdf/2611.36185"),
             ("citation_public_url", f"{SITE_URL}/papers/plasmidrl/"),
         ],
@@ -185,7 +187,7 @@ PAPER_PAGES: list[PaperPage] = [
             ("arXiv 2611.36185 ↗", "https://arxiv.org/abs/2611.36185"),
             ("arXiv HTML5 ↗", "https://arxiv.org/html/2611.36185v1"),
             ("OpenReview ↗", "https://openreview.net/forum?id=uiMxVE16m3"),
-            ("bioRxiv Preprint ↗", "https://doi.org/10.64898/2026.03.24.713963"),
+            ("Earlier bioRxiv preprint ↗", "https://doi.org/10.64898/2026.03.24.713963"),
             ("Code (GitHub) ↗", "https://github.com/UCL-CSSB/PlasmidRL"),
             ("HF Model ↗", "https://huggingface.co/UCL-CSSB/PlasmidGPT-GRPO"),
             ("HF Dataset ↗", "https://huggingface.co/datasets/UCL-CSSB/PlasmidRL-ICML"),
@@ -245,6 +247,7 @@ PAPER_PAGES: list[PaperPage] = [
                 "@type": "Dataset",
                 "@id": f"{SITE_URL}/papers/plasmidrl/#dataset",
                 "name": "PlasmidRL-ICML Evaluation Summaries & Reward Configurations",
+                "description": "Evaluation summaries accompanying the ICML 2026 paper on structural reward shaping, including comparisons across training conditions.",
                 "url": "https://huggingface.co/datasets/UCL-CSSB/PlasmidRL-ICML",
                 "license": "https://opensource.org/license/mit",
                 "creator": {"@id": AUTHOR["@id"]},
@@ -328,6 +331,7 @@ PAPER_PAGES: list[PaperPage] = [
                 "@type": "Dataset",
                 "@id": f"{SITE_URL}/papers/plasmidlm/#dataset",
                 "name": "PlasmidLM-Eval Benchmark Summaries & Token Vocabulary",
+                "description": "Benchmark summaries accompanying the PlasmidLM preprint, with evaluation results for the reported model comparisons.",
                 "url": "https://huggingface.co/datasets/McClain/PlasmidLM-Eval",
                 "license": "https://creativecommons.org/licenses/by/4.0/",
                 "creator": {"@id": AUTHOR["@id"]},
@@ -1509,8 +1513,9 @@ def build(source: Path, output: Path, today: date) -> int:
         "index.html",
         Template((source / "index.html").read_text()).substitute(
             metadata=metadata(
-                "Machine Learning Researcher & Scientist",
-                "McClain Thiel is a machine learning researcher and PhD student in the Barnes Lab at University College London (UCL), working on DNA language models, reinforcement learning (GRPO), and synthetic plasmid design (ICML 2026).",
+                "Genomic Language Models & Reinforcement Learning",
+                "McClain Thiel is a UCL PhD researcher studying genomic language models, "
+                "reinforcement learning, and evaluation for generative genomic design.",
                 "/",
             ),
             year=today.year,
